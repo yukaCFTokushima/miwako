@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:#F3EEE3;color:#2F2A25;font-family:'Zen Kaku Gothic New',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.8}
+a{color:#2F2A25;text-decoration:none}
+a:hover{color:#5C6236}
+</style>
+</helmet>
+
+<div style="min-height:100vh;background:#F3EEE3">
+
+<header style="position:sticky;top:0;z-index:20;background:#F3EEE3;border-bottom:1px solid #D9D0BE">
+  <div style="max-width:1440px;margin:0 auto;padding:0 clamp(16px,4vw,56px);height:clamp(64px,6vw,84px);display:flex;align-items:center;justify-content:space-between;gap:24px">
+    <a href="Top.dc.html" aria-label="O-ba'sh トップへ" style="display:flex;flex-direction:column;line-height:1">
+      <span style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(24px,2.2vw,30px);letter-spacing:.02em">O-ba'sh</span>
+      <span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:12px;letter-spacing:.14em;color:#6A6055;margin-top:3px">crust &amp; cafe. — Tokushima</span>
+    </a>
+    <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+      <nav aria-label="グローバルナビゲーション" style="display:flex;align-items:center;gap:clamp(18px,2.4vw,36px)">
+        <a href="Bakery.dc.html" aria-current="page" style="font-family:'Cormorant Garamond',serif;font-size:15px;letter-spacing:.14em;border-bottom:1px solid #2F2A25">BAKERY</a>
+        <a href="Top.dc.html#discover" style="font-family:'Cormorant Garamond',serif;font-size:15px;letter-spacing:.14em">CAFE</a>
+        <a href="Top.dc.html#story" style="font-family:'Cormorant Garamond',serif;font-size:15px;letter-spacing:.14em">ABOUT US</a>
+        <a href="Top.dc.html#journal" style="font-family:'Cormorant Garamond',serif;font-size:15px;letter-spacing:.14em">JOURNAL</a>
+        <a href="Access.dc.html" data-track="store_info_view" style="font-family:'Cormorant Garamond',serif;font-size:15px;letter-spacing:.14em">ACCESS</a>
+        <a href="Top.dc.html#shop" data-track="online_shop_click" style="display:flex;align-items:center;gap:10px;background:#5C6236;color:#F6F2E8;padding:11px 20px;font-family:'Cormorant Garamond',serif;font-size:15px;letter-spacing:.14em" style-hover="background:#4A4F2B;color:#fff">ONLINE SHOP <span aria-hidden="true">↗</span></a>
+      </nav>
+    </sc-if>
+    <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+      <a href="Top.dc.html#shop" data-track="online_shop_click" style="background:#5C6236;color:#F6F2E8;padding:10px 14px;font-family:'Cormorant Garamond',serif;font-size:14px;letter-spacing:.12em;min-height:44px;display:flex;align-items:center">SHOP ↗</a>
+    </sc-if>
+  </div>
+</header>
+
+<main>
+
+<section data-screen-label="Bakery Hero" style="max-width:1440px;margin:0 auto;padding:clamp(24px,3vw,40px) clamp(16px,4vw,56px) 0">
+  <nav aria-label="パンくず" style="font-size:12px;color:#6A6055;display:flex;gap:8px;margin-bottom:clamp(24px,3vw,40px)"><a href="Top.dc.html" style="color:#6A6055">TOP</a><span aria-hidden="true">/</span><span>BAKERY</span></nav>
+  <div style="display:flex;flex-wrap:wrap;gap:clamp(32px,5vw,80px);align-items:flex-end">
+    <div style="flex:1 1 380px">
+      <p style="margin:0 0 8px;font-family:'Cormorant Garamond',serif;font-size:14px;letter-spacing:.22em;color:#5C6236">BAKERY — O-ba'sh crust</p>
+      <h1 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(56px,8vw,120px);line-height:.95;letter-spacing:-.01em">Breads</h1>
+      <p style="margin:24px 0 0;font-family:'Shippori Mincho',serif;font-weight:600;font-size:clamp(20px,2vw,28px);letter-spacing:.06em;line-height:1.8;text-wrap:pretty">O-ba'sh crustのパンは、<br>「歯切れの良い」ハード系のパンです。</p>
+    </div>
+    <div style="flex:1 1 420px;max-width:600px;font-family:'Shippori Mincho',serif;font-size:clamp(15px,1.15vw,16px);line-height:2.2;letter-spacing:.04em;color:#3A342E">
+      <p style="margin:0 0 1em">やわらかパンではないけれど、トーストすると外はカリッ！ 中はモチモチです。</p>
+      <p style="margin:0 0 1em">小麦の香りをストレートに感じていただくために、パン生地には、卵・砂糖・乳製品・油脂を使用していません。</p>
+      <p style="margin:0 0 1em">小麦は、ポストハーベスト(収穫後の農薬散布)残留農薬のない九州産の香り豊かなおいしい小麦を100%使用しています。</p>
+      <p style="margin:0 0 1em">イーストは一切使用しておりません。</p>
+      <p style="margin:0">今までの天然酵母パンのイメージである「酸味」や「重すぎる食感」をなくし、どなたでも食べやすいパンに仕上げました。</p>
+    </div>
+  </div>
+  <div role="img" aria-label="小豆とクリームのパンの断面" style="margin-top:clamp(40px,5vw,72px);aspect-ratio:21/8;min-height:240px;position:relative;background:#E6D9C2 url(assets/bun-azuki-cream.png) center/cover no-repeat"></div>
+</section>
+
+<section data-screen-label="Bakery Index" style="max-width:1440px;margin:0 auto;padding:clamp(48px,5vw,72px) clamp(16px,4vw,56px) 0">
+  <nav aria-label="パンの種類" style="display:flex;flex-wrap:wrap;gap:8px 28px;border-top:1px solid #2F2A25;border-bottom:1px solid #D9D0BE;padding:16px 0;font-size:14px">
+    <a href="#bagel">ベーグル</a><a href="#rye">ライ麦</a><a href="#wholewheat">全粒粉</a><a href="#baguette">バケット</a><a href="#loaf">食パン</a><a href="#loaf-variety">いろいろな食パン</a><a href="#muffin">マフィン</a><a href="#rusk">ラスク</a><a href="#buttercake">バターケーキ</a><a href="#reserve" style="color:#5C6236">保存と食べ方</a>
+  </nav>
+</section>
+
+<section data-screen-label="Bread List" style="max-width:1440px;margin:0 auto;padding:clamp(56px,6vw,96px) clamp(16px,4vw,56px) 0">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(64px,6vw,96px) clamp(32px,4vw,64px)">
+
+    <article id="bagel" style="display:flex;flex-direction:column;scroll-margin-top:100px">
+      <div role="img" aria-label="いちじく&くるみのベーグル" style="aspect-ratio:4/3;position:relative;background:#E6D9C2 url(assets/bagel-fig-walnut.png) center/cover no-repeat"></div>
+      <div style="display:flex;align-items:baseline;gap:14px;margin-top:24px"><span style="font-family:'Cormorant Garamond',serif;font-size:14px;color:#8A7A62">01</span><span style="font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:.22em;color:#5C6236">BAGEL</span></div>
+      <h2 style="margin:4px 0 14px;font-family:'Shippori Mincho',serif;font-weight:600;font-size:clamp(24px,2vw,28px);letter-spacing:.08em">ベーグル</h2>
+      <p style="margin:0;font-family:'Shippori Mincho',serif;font-size:15.5px;line-height:2.1;color:#3A342E;text-wrap:pretty;min-height:4.2em">低温・長時間発酵で小麦の香りを十分に引き出した、当店オススメのベーグル。毎日約25種類を焼いています。</p>
+      <div style="margin-top:20px;padding-top:14px;border-top:1px dashed #BFB39E;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;font-size:13.5px;color:#4A433C">
+        <span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:14px;color:#5C6236;white-space:nowrap">How to enjoy</span>
+        <span>モッチリ好きはレンジで30～40秒、<br>さくさく好きはそのあとトースターへ。</span>
+      </div>
+      <a href="#" style="margin-top:20px;align-self:flex-start;font-size:13px;border-bottom:1px solid #2F2A25;padding-bottom:3px">→オーバッシュのベーグルたち</a>
+    </article>
+
+    <article id="rye" style="display:flex;flex-direction:column;scroll-margin-top:100px">
+      <div role="img" aria-label="ブロート(ライ麦コッペパン)" style="aspect-ratio:4/3;position:relative;background:#E6D9C2 url(https://thumb-cart.fc2img.com/480x480/cart.fc2img/user_img/obashcrust/500570e4c813ebe5f0c90060812d9b4d.jpg) center/cover no-repeat">
+      </div>
+      <div style="display:flex;align-items:baseline;gap:14px;margin-top:24px"><span style="font-family:'Cormorant Garamond',serif;font-size:14px;color:#8A7A62">02</span><span style="font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:.22em;color:#5C6236">RYE — HARD</span></div>
+      <h2 style="margin:4px 0 14px;font-family:'Shippori Mincho',serif;font-weight:600;font-size:clamp(24px,2vw,28px);letter-spacing:.08em">ライ麦<span style="font-size:.6em;font-weight:500;margin-left:8px">（ハード）</span></h2>
+      <p style="margin:0;font-family:'Shippori Mincho',serif;font-size:15.5px;line-height:2.1;color:#3A342E;text-wrap:pretty;min-height:4.2em">ライサワー種と国産ライ麦で、やわらかな酸味と風味を引き出した香り高いパン。ブルーチーズとくるみ入りなども。</p>
+      <div style="margin-top:20px;padding-top:14px;border-top:1px dashed #BFB39E;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;font-size:13.5px;color:#4A433C">
+        <span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:14px;color:#5C6236;white-space:nowrap">How to enjoy</span>
+        <span>ほんのりレンジであたためて。<br>少し霧吹きをして<br>軽めにトーストしても。</span>
+      </div>
+    </article>
+
+    <article id="wholewheat" style="display:flex;flex-direction:column;scroll-margin-top:100px">
+      <div role="img" aria-label="あんずとプルーン" style="aspect-ratio:4/3;position:relative;background:#E6D9C2 url(https://thumb-cart.fc2img.com/480x480/cart.fc2img/user_img/obashcrust/41699d91a085a660d01de6003ccea0c5.JPG) center/cover no-repeat">
+      </div>
+      <div style="display:flex;align-items:baseline;gap:14px;margin-top:24px"><span style="font-family:'Cormorant Garamond',serif;font-size:14px;color:#8A7A62">03</span><span style="font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:.22em;color:#5C6236">WHOLE WHEAT — HARD</span></div>
+      <h2 style="margin:4px 0 14px;font-family:'Shippori Mincho',serif;font-weight:600;font-size:clamp(24px,2vw,28px);letter-spacing:.08em">全粒粉<span style="font-size:.6em;font-weight:500;margin-left:8px">（ハード）</span></h2>
+      <p style="margin:0;font-family:'Shippori Mincho',serif;font-size:15.5px;line-height:2.1;color:#3A342E;text-wrap:pretty;min-height:4.2em">自家製酵母と全粒粉の香りがとても良いパン。シードのプチパンはサンドイッチに、ドライフルーツ入りはバタートーストで。</p>
+      <div style="margin-top:20px;padding-top:14px;border-top:1px dashed #BFB39E;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;font-size:13.5px;color:#4A433C">
+        <span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:14px;color:#5C6236;white-space:nowrap">How to enjoy</span>
+        <span>冷蔵庫保存で<br>1日目・2日目・3日目…と変化してゆく<br>酵母の味わいをお楽しみ下さい。</span>
+      </div>
+    </article>
+
+    <article id="baguette" style="display:flex;flex-direction:column;scroll-margin-top:100px">
+      <div role="img" aria-label="ホシノ酵母バケット" style="aspect-ratio:4/3;position:relative;background:#E6D9C2 url(https://thumb-cart.fc2img.com/480x480/cart.fc2img/user_img/obashcrust/c4b807d722a0be68b4ac27c4161cb21a.JPG) center/cover no-repeat">
+      </div>
+      <div style="display:flex;align-items:baseline;gap:14px;margin-top:24px"><span style="font-family:'Cormorant Garamond',serif;font-size:14px;color:#8A7A62">04</span><span style="font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:.22em;color:#5C6236">BAGUETTE</span></div>
+      <h2 style="margin:4px 0 14px;font-family:'Shippori Mincho',serif;font-weight:600;font-size:clamp(24px,2vw,28px);letter-spacing:.08em">バケット</h2>
+      <p style="margin:0;font-family:'Shippori Mincho',serif;font-size:15.5px;line-height:2.1;color:#3A342E;text-wrap:pretty;min-height:4.2em">やわらかな酸味のライ麦、ドーンと大きなホシノ、トーストすると香ばしい全粒粉。3種のバケットを焼いています。</p>
+      <div style="margin-top:20px;padding-top:14px;border-top:1px dashed #BFB39E;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;font-size:13.5px;color:#4A433C">
+        <span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:14px;color:#5C6236;white-space:nowrap">How to enjoy</span>
+        <span>野菜たっぷりサンドイッチや<br>シュガートースト　色々おためし下さい。</span>
+      </div>
+    </article>
+
+    <article id="loaf" style="display:flex;flex-direction:column;scroll-margin-top:100px">
+      <div role="img" aria-label="山型食パン" style="aspect-ratio:4/3;position:relative;background:#E6D9C2 url(https://thumb-cart.fc2img.com/480x480/cart.fc2img/user_img/obashcrust/7b57fabf96f6f958e0269dcfefb90ad9.JPG) center/cover no-repeat">
+      </div>
+      <div style="display:flex;align-items:baseline;gap:14px;margin-top:24px"><span style="font-family:'Cormorant Garamond',serif;font-size:14px;color:#8A7A62">05</span><span style="font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:.22em;color:#5C6236">PAIN DE MIE</span></div>
+      <h2 style="margin:4px 0 14px;font-family:'Shippori Mincho',serif;font-weight:600;font-size:clamp(24px,2vw,28px);letter-spacing:.08em">食パン</h2>
+      <p style="margin:0;font-family:'Shippori Mincho',serif;font-size:15.5px;line-height:2.1;color:#3A342E;text-wrap:pretty;min-height:4.2em">粉と酵母の香りをストレートに引き出した、ホシノ酵母の食パン。生地には牛乳・バター・卵・油脂を一切使っていません。</p>
+      <div style="margin-top:20px;padding-top:14px;border-top:1px dashed #BFB39E;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;font-size:13.5px;color:#4A433C">
+        <span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:14px;color:#5C6236;white-space:nowrap">How to enjoy</span>
+        <span>全粒粉入りはトーストして<br>さくっと香ばしく歯切れよく。<br>ほんのりレンジアップして<br>お好みのスープをつけパンしても。</span>
+      </div>
+    </article>
+
+    <article id="loaf-variety" style="display:flex;flex-direction:column;scroll-margin-top:100px">
+      <div role="img" aria-label="胡麻ごまあずき" style="aspect-ratio:4/3;position:relative;background:#E6D9C2 url(https://thumb-cart.fc2img.com/480x480/cart.fc2img/user_img/obashcrust/5419b177e34d29eaf23f136f037a48ba.jpg) center/cover no-repeat">
+      </div>
+      <div style="display:flex;align-items:baseline;gap:14px;margin-top:24px"><span style="font-family:'Cormorant Garamond',serif;font-size:14px;color:#8A7A62">06</span><span style="font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:.22em;color:#5C6236">VARIETY LOAVES</span></div>
+      <h2 style="margin:4px 0 14px;font-family:'Shippori Mincho',serif;font-weight:600;font-size:clamp(24px,2vw,28px);letter-spacing:.08em">いろいろな食パン</h2>
+      <p style="margin:0;font-family:'Shippori Mincho',serif;font-size:15.5px;line-height:2.1;color:#3A342E;text-wrap:pretty;min-height:4.2em">ホシノ酵母の食パン生地に、季節のピール、小豆、有機ごま、クランベリー、クーベルチュールチョコなどを入れて。</p>
+      <div style="margin-top:20px;padding-top:14px;border-top:1px dashed #BFB39E;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;font-size:13.5px;color:#4A433C">
+        <span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:14px;color:#5C6236;white-space:nowrap">How to enjoy</span>
+        <span>トーストして<br>バターやクリームチーズをぬって。</span>
+      </div>
+    </article>
+
+    <article id="muffin" style="display:flex;flex-direction:column;scroll-margin-top:100px">
+      <div role="img" aria-label="鳴門金時マフィン" style="aspect-ratio:4/3;position:relative;background:#E6D9C2 url(https://thumb-cart.fc2img.com/480x480/cart.fc2img/user_img/obashcrust/fc57525e16ef8f3c2e40737033b250b4.JPG) center/cover no-repeat">
+      </div>
+      <div style="display:flex;align-items:baseline;gap:14px;margin-top:24px"><span style="font-family:'Cormorant Garamond',serif;font-size:14px;color:#8A7A62">07</span><span style="font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:.22em;color:#5C6236">MUFFIN</span></div>
+      <h2 style="margin:4px 0 14px;font-family:'Shippori Mincho',serif;font-weight:600;font-size:clamp(24px,2vw,28px);letter-spacing:.08em">マフィン</h2>
+      <p style="margin:0;font-family:'Shippori Mincho',serif;font-size:15.5px;line-height:2.1;color:#3A342E;text-wrap:pretty;min-height:4.2em">オープン以来作りつづけてきた、自家製フィリング入りのマフィン。どんどん種類が増え、毎日約20種類を焼いています。</p>
+      <div style="margin-top:20px;padding-top:14px;border-top:1px dashed #BFB39E;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;font-size:13.5px;color:#4A433C">
+        <span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:14px;color:#5C6236;white-space:nowrap">How to enjoy</span>
+        <span>冷蔵庫解凍して<br>くるっとフォークをつきさし割り開き、<br>カリンっとトーストして。<br>オープンサンドにも。</span>
+      </div>
+    </article>
+
+    <article id="rusk" style="display:flex;flex-direction:column;scroll-margin-top:100px">
+      <div role="img" aria-label="カンパーニュラスク" style="aspect-ratio:4/3;position:relative;background:#E6D9C2 url(https://thumb-cart.fc2img.com/480x480/cart.fc2img/user_img/obashcrust/d7254f92a4e114dfcb0db4ea3d80cfce.JPG) center/cover no-repeat">
+        <span style="position:absolute;left:10px;top:10px;font-size:11px;background:#E3D3B2;color:#2F2A25;padding:2px 9px">ギフト</span>
+      </div>
+      <div style="display:flex;align-items:baseline;gap:14px;margin-top:24px"><span style="font-family:'Cormorant Garamond',serif;font-size:14px;color:#8A7A62">08</span><span style="font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:.22em;color:#5C6236">RUSK</span></div>
+      <h2 style="margin:4px 0 14px;font-family:'Shippori Mincho',serif;font-weight:600;font-size:clamp(24px,2vw,28px);letter-spacing:.08em">ラスク</h2>
+      <p style="margin:0;font-family:'Shippori Mincho',serif;font-size:15.5px;line-height:2.1;color:#3A342E;text-wrap:pretty;min-height:4.2em">さくさくのブラウンラスク、噛むほど香るカンパーニュラスク、ベーグルの素焼きラスク。百貨店の催事にも呼ばれた自慢の品。</p>
+      <a href="Top.dc.html#shop" data-track="online_shop_click" style="margin-top:20px;align-self:flex-start;font-size:13px;border-bottom:1px solid #2F2A25;padding-bottom:3px">オンラインショップで見る ↗</a>
+    </article>
+
+    <article id="buttercake" style="display:flex;flex-direction:column;scroll-margin-top:100px">
+      <div role="img" aria-label="バターケーキとタルト、コーヒー" style="aspect-ratio:4/3;position:relative;background:#E6D9C2 url(assets/cakes-coffee.png) center/cover no-repeat"></div>
+      <div style="display:flex;align-items:baseline;gap:14px;margin-top:24px"><span style="font-family:'Cormorant Garamond',serif;font-size:14px;color:#8A7A62">09</span><span style="font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:.22em;color:#5C6236">BUTTER CAKE</span></div>
+      <h2 style="margin:4px 0 14px;font-family:'Shippori Mincho',serif;font-weight:600;font-size:clamp(24px,2vw,28px);letter-spacing:.08em">バターケーキ</h2>
+      <p style="margin:0;font-family:'Shippori Mincho',serif;font-size:15.5px;line-height:2.1;color:#3A342E;text-wrap:pretty;min-height:4.2em">国産小麦・今田さんたまご・高千穂バターなど基本素材を厳選した、カフェでも人気の3種。通販でもご購入いただけます。</p>
+      <a href="Top.dc.html#shop" data-track="online_shop_click" style="margin-top:20px;align-self:flex-start;font-size:13px;border-bottom:1px solid #2F2A25;padding-bottom:3px">オンラインショップで見る ↗</a>
+    </article>
+
+  </div>
+</section>
+
+<section id="reserve" data-screen-label="Reserve" style="margin-top:clamp(88px,10vw,160px);background:#FAF7F0;border-top:1px solid #D9D0BE;border-bottom:1px solid #D9D0BE;scroll-margin-top:84px">
+  <div style="max-width:1440px;margin:0 auto;padding:clamp(64px,7vw,110px) clamp(16px,4vw,56px);display:flex;flex-wrap:wrap;gap:clamp(32px,5vw,80px)">
+    <div style="flex:1 1 300px">
+      <p style="margin:0 0 6px;font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:.2em;color:#5C6236">HOW TO KEEP</p>
+      <h2 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-style:italic;font-size:clamp(44px,5vw,72px);line-height:1">Reserve</h2>
+      <p style="margin:18px 0 0;font-family:'Shippori Mincho',serif;font-weight:600;font-size:clamp(20px,1.8vw,24px);letter-spacing:.08em">酵母のパンは生きています。</p>
+    </div>
+    <div style="flex:2 1 480px;max-width:720px;display:flex;flex-direction:column;gap:0;border-top:1px solid #2F2A25">
+      <p style="margin:0;padding:20px 0;border-bottom:1px solid #D9D0BE;font-family:'Shippori Mincho',serif;font-size:15.5px;line-height:2.1">だから日が経つごとに味が微妙に変わり風味が増します。</p>
+      <p style="margin:0;padding:20px 0;border-bottom:1px solid #D9D0BE;font-family:'Shippori Mincho',serif;font-size:15.5px;line-height:2.1">焼きたての香りを楽しみたい方は、パンを冷凍保存してください。<br>真夏の暑い日や梅雨の湿気の多い日以外は、常温で３～４日は日持ちします。<br>その日ごとの味の変化をお楽しみください。</p>
+      <p style="margin:0;padding:20px 0;border-bottom:1px solid #D9D0BE;font-size:14px;line-height:2;color:#4A433C">※天然酵母のパンは薄く切りカリカリにトーストするか、レンジでほんのり温めるとよりいっそう美味しく召し上がれます。</p>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="Bakery CTA" style="max-width:1440px;margin:0 auto;padding:clamp(72px,8vw,120px) clamp(16px,4vw,56px)">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:clamp(20px,2.4vw,36px)">
+    <a href="Access.dc.html" data-track="store_info_view" style="display:flex;flex-direction:column;gap:10px;border:1px solid #2F2A25;padding:clamp(24px,3vw,40px)" style-hover="background:#FAF7F0">
+      <span style="font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:.2em;color:#5C6236">VISIT THE BAKERY</span>
+      <span style="font-family:'Shippori Mincho',serif;font-weight:600;font-size:clamp(20px,1.8vw,24px)">お店でパンを選ぶ</span>
+      <span style="font-size:13.5px;color:#4A433C">徳島市東船場1-19-1／9:00 - 16:00／日曜・月曜 定休</span>
+      <span style="margin-top:6px;font-size:13px">店舗・アクセス →</span>
+    </a>
+    <a href="Top.dc.html#shop" data-track="online_shop_click" style="display:flex;flex-direction:column;gap:10px;background:#5C6236;color:#F6F2E8;padding:clamp(24px,3vw,40px)" style-hover="background:#4A4F2B;color:#fff">
+      <span style="font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:.2em;color:#E7E4D2">ONLINE SHOP</span>
+      <span style="font-family:'Shippori Mincho',serif;font-weight:600;font-size:clamp(20px,1.8vw,24px)">パンをお取り寄せ</span>
+      <span style="font-size:13.5px;color:#E7E4D2">ベーグル・食パン・ラスク・バターケーキ</span>
+      <span style="margin-top:6px;font-size:13px">オンラインショップへ ↗</span>
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer style="background:#2F2A25;color:#E6DFD1">
+  <div style="max-width:1440px;margin:0 auto;padding:clamp(48px,5vw,72px) clamp(16px,4vw,56px) 32px;display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between;align-items:flex-end">
+    <div>
+      <span style="display:block;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:34px;line-height:1;color:#F3EEE3">O-ba'sh</span>
+      <span style="display:block;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:13px;letter-spacing:.12em;margin-top:6px">crust &amp; cafe. — Tokushima</span>
+    </div>
+    <nav aria-label="フッターナビゲーション" style="display:flex;flex-wrap:wrap;gap:10px 24px;font-size:13px">
+      <a href="Top.dc.html" style="color:#E6DFD1">トップ</a><a href="Top.dc.html#visit" style="color:#E6DFD1">店舗・アクセス</a><a href="Top.dc.html#shop" data-track="online_shop_click" style="color:#E6DFD1">オンラインショップ ↗</a><a href="https://www.instagram.com/obashcrust/" target="_blank" rel="noopener" data-track="instagram_click" style="color:#E6DFD1">Instagram ↗</a>
+    </nav>
+    <span style="width:100%;font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:.08em;color:#BDB3A2;border-top:1px solid #4A433C;padding-top:18px">Copyright(c)O-ba'sh crust all rights reserved.</span>
+  </div>
+</footer>
+
+<sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+  <div style="height:72px;background:#2F2A25"></div>
+  <nav aria-label="クイックナビゲーション" style="position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr 1fr;background:#FAF7F0;border-top:1px solid #2F2A25;padding-bottom:env(safe-area-inset-bottom)">
+    <a href="Top.dc.html#visit" data-track="store_info_view" style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:64px;border-right:1px solid #D9D0BE;line-height:1.3"><span style="font-family:'Cormorant Garamond',serif;font-size:11px;letter-spacing:.18em;color:#6A6055">ACCESS</span><span style="font-size:13px;font-weight:500">店舗情報</span></a>
+    <a href="#bagel" style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:64px;border-right:1px solid #D9D0BE;line-height:1.3"><span style="font-family:'Cormorant Garamond',serif;font-size:11px;letter-spacing:.18em;color:#6A6055">MENU</span><span style="font-size:13px;font-weight:500">メニュー</span></a>
+    <a href="Top.dc.html#shop" data-track="online_shop_click" style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:64px;background:#5C6236;color:#F6F2E8;line-height:1.3"><span style="font-family:'Cormorant Garamond',serif;font-size:11px;letter-spacing:.18em;color:#E7E4D2">SHOP</span><span style="font-size:13px;font-weight:500">通販</span></a>
+  </nav>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440 };
+  componentDidMount() {
+    this.onR = () => this.setState({ w: window.innerWidth });
+    window.addEventListener('resize', this.onR);
+  }
+  componentWillUnmount() { window.removeEventListener('resize', this.onR); }
+  renderVals() {
+    const isMobile = this.state.w < 820;
+    return { isMobile, isDesktop: !isMobile };
+  }
+}
+</script>
+</body>
+</html>

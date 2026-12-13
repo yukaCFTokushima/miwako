@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:#F3EEE3;color:#2F2A25;font-family:'Zen Kaku Gothic New',sans-serif;-webkit-font-smoothing:antialiased;line-height:1.8}
+a{color:#2F2A25;text-decoration:none}
+a:hover{color:#5C6236}
+</style>
+</helmet>
+
+<div style="min-height:100vh;background:#F3EEE3">
+
+<header style="position:sticky;top:0;z-index:20;background:#F3EEE3;border-bottom:1px solid #D9D0BE">
+  <div style="max-width:1440px;margin:0 auto;padding:0 clamp(16px,4vw,56px);height:clamp(64px,6vw,84px);display:flex;align-items:center;justify-content:space-between;gap:24px">
+    <a href="Top.dc.html" aria-label="O-ba'sh トップへ" style="display:flex;flex-direction:column;line-height:1">
+      <span style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(24px,2.2vw,30px);letter-spacing:.02em">O-ba'sh</span>
+      <span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:12px;letter-spacing:.14em;color:#6A6055;margin-top:3px">crust &amp; cafe. — Tokushima</span>
+    </a>
+    <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+      <nav aria-label="グローバルナビゲーション" style="display:flex;align-items:center;gap:clamp(18px,2.4vw,36px)">
+        <a href="Bakery.dc.html" style="font-family:'Cormorant Garamond',serif;font-size:15px;letter-spacing:.14em">BAKERY</a>
+        <a href="Top.dc.html#discover" style="font-family:'Cormorant Garamond',serif;font-size:15px;letter-spacing:.14em">CAFE</a>
+        <a href="Top.dc.html#story" style="font-family:'Cormorant Garamond',serif;font-size:15px;letter-spacing:.14em">ABOUT US</a>
+        <a href="Top.dc.html#journal" style="font-family:'Cormorant Garamond',serif;font-size:15px;letter-spacing:.14em">JOURNAL</a>
+        <a href="Access.dc.html" data-track="store_info_view" style="font-family:'Cormorant Garamond',serif;font-size:15px;letter-spacing:.14em">ACCESS</a>
+        <a href="https://obashcrust.cart.fc2.com/" target="_blank" rel="noopener" data-track="online_shop_click" style="display:flex;align-items:center;gap:10px;background:#5C6236;color:#F6F2E8;padding:11px 20px;font-family:'Cormorant Garamond',serif;font-size:15px;letter-spacing:.14em" style-hover="background:#4A4F2B;color:#fff">ONLINE SHOP <span aria-hidden="true">↗</span></a>
+      </nav>
+    </sc-if>
+    <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+      <a href="https://obashcrust.cart.fc2.com/" target="_blank" rel="noopener" data-track="online_shop_click" style="background:#5C6236;color:#F6F2E8;padding:10px 14px;font-family:'Cormorant Garamond',serif;font-size:14px;letter-spacing:.12em;min-height:44px;display:flex;align-items:center">SHOP ↗</a>
+    </sc-if>
+  </div>
+</header>
+
+<main>
+
+<section data-screen-label="Products Hero" style="max-width:1440px;margin:0 auto;padding:clamp(24px,3vw,40px) clamp(16px,4vw,56px) 0">
+  <nav aria-label="パンくず" style="font-size:12px;color:#6A6055;display:flex;gap:8px;margin-bottom:clamp(24px,3vw,40px)"><a href="Top.dc.html" style="color:#6A6055">ホーム</a><span aria-hidden="true">&gt;</span><span>商品紹介</span></nav>
+  <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 48px">
+    <div>
+      <p style="margin:0 0 8px;font-family:'Cormorant Garamond',serif;font-size:14px;letter-spacing:.22em;color:#5C6236">PRODUCTS</p>
+      <h1 style="margin:0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(56px,8vw,120px);line-height:.95">Products</h1>
+    </div>
+    <p style="margin:0;max-width:520px;font-family:'Shippori Mincho',serif;font-size:15.5px;line-height:2.1;color:#3A342E">低温・長時間発酵させ、小麦の香りを十分に引き出した当店オススメのベーグルは毎日約25種類焼いています。</p>
+  </div>
+  <a href="#guide" style="margin-top:clamp(28px,3vw,40px);display:inline-flex;font-size:13px;border-bottom:1px solid #2F2A25;padding-bottom:2px">送料・お届け・お支払いについて ↓</a>
+</section>
+
+<section data-screen-label="Category Tabs" style="max-width:1440px;margin:0 auto;padding:clamp(40px,4vw,56px) clamp(16px,4vw,56px) 0">
+  <div role="tablist" aria-label="カテゴリー" style="display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;border-bottom:1px solid #D9D0BE">
+    <sc-for list="{{ cats }}" as="c" hint-placeholder-count="8">
+      <button role="tab" aria-selected="{{ c.selected }}" onClick="{{ c.select }}" style="flex:0 0 auto;border:1px solid #2F2A25;background:{{ c.bg }};color:{{ c.fg }};padding:8px 16px;font-family:'Zen Kaku Gothic New',sans-serif;font-size:13px;cursor:pointer;min-height:42px;margin-bottom:10px">{{ c.label }} <span style="font-family:'Cormorant Garamond',serif;font-size:14px;opacity:.8">{{ c.count }}</span></button>
+    </sc-for>
+  </div>
+</section>
+
+<section data-screen-label="Product Grid" style="max-width:1440px;margin:0 auto;padding:clamp(32px,3vw,48px) clamp(16px,4vw,56px) 0">
+  <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:24px">
+    <h2 style="margin:0;display:flex;align-items:baseline;gap:16px"><span style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(30px,3vw,40px)">{{ catEn }}</span><span style="font-family:'Shippori Mincho',serif;font-size:16px;font-weight:500">{{ catLabel }}</span></h2>
+    <span style="font-size:12.5px;color:#6A6055">価格は税込・NETSHOP掲載価格</span>
+  </div>
+
+  <sc-if value="{{ hasItems }}" hint-placeholder-val="{{ true }}">
+    <ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,{{ minCol }}),1fr));gap:clamp(28px,3vw,44px) clamp(14px,1.6vw,24px)">
+      <sc-for list="{{ items }}" as="p" hint-placeholder-count="8">
+        <li><a href="{{ p.url }}" target="_blank" rel="noopener" data-track="online_shop_click" style="display:flex;flex-direction:column">
+          <div style="aspect-ratio:1/1;background:#E6D9C2;overflow:hidden;position:relative">
+            <img src="{{ p.img }}" alt="{{ p.name }}" loading="lazy" width="480" height="480" style="display:block;width:100%;height:100%;object-fit:cover"></img>
+            <sc-if value="{{ p.isNew }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;left:10px;top:10px;font-size:11px;background:#5C6236;color:#FAF7F0;padding:2px 9px">限定・季節</span></sc-if>
+          </div>
+          <span style="margin-top:14px;font-family:'Shippori Mincho',serif;font-weight:500;font-size:16px;line-height:1.6">{{ p.name }}</span>
+          <span style="display:flex;justify-content:space-between;align-items:baseline;margin-top:4px;border-top:1px solid #D9D0BE;padding-top:8px">
+            <span style="font-family:'Cormorant Garamond',serif;font-size:19px">{{ p.price }}<span style="font-family:'Zen Kaku Gothic New',sans-serif;font-size:11px;margin-left:2px">円</span></span>
+            <span style="font-size:12px;color:#5C6236">NETSHOPで見る ↗</span>
+          </span>
+        </a></li>
+      </sc-for>
+    </ul>
+  </sc-if>
+  <sc-if value="{{ noItems }}" hint-placeholder-val="{{ false }}">
+    <div style="border:1px solid #2F2A25;background:#FAF7F0;padding:clamp(28px,4vw,48px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px">
+      <p style="margin:0;font-size:14px;color:#4A433C">このカテゴリーの{{ catCount }}点の商品は、NETSHOPでご覧いただけます。<br><span style="font-family:'DM Mono',monospace;font-size:10.5px;color:#8A5A2B">プロトタイプではベーグル・限定のみ取得済</span></p>
+      <a href="{{ catUrl }}" target="_blank" rel="noopener" data-track="online_shop_click" style="display:flex;gap:12px;align-items:center;background:#5C6236;color:#F6F2E8;padding:14px 22px;font-size:14px;min-height:48px">{{ catLabel }}を見る ↗</a>
+    </div>
+  </sc-if>
+
+  <div style="margin-top:clamp(40px,4vw,56px);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;border-top:1px solid #2F2A25;padding-top:20px">
+    <p style="margin:0;font-size:13px;color:#4A433C">モッチリ好きはレンジで30～40秒、さくさく好きはそのあとトースターへ。</p>
+    <a href="{{ catUrl }}" target="_blank" rel="noopener" data-track="online_shop_click" style="font-size:13px;border-bottom:1px solid #2F2A25;padding-bottom:2px">NETSHOPで{{ catLabel }}をすべて見る ↗</a>
+  </div>
+</section>
+
+<section id="guide" data-screen-label="Shopping Guide" style="margin-top:clamp(88px,10vw,160px);background:#E7E4D2;scroll-margin-top:84px">
+  <div style="max-width:1440px;margin:0 auto;padding:clamp(64px,7vw,110px) clamp(16px,4vw,56px)">
+    <div style="display:flex;flex-wrap:wrap;gap:clamp(32px,5vw,80px)">
+      <div style="flex:1 1 300px;max-width:420px">
+        <p style="margin:0 0 6px;font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:.2em;color:#4F5038">SHOPPING GUIDE</p>
+        <h2 style="margin:0 0 20px;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(36px,4.2vw,58px);line-height:1.05">Delivery</h2>
+        <p style="margin:0;font-family:'Shippori Mincho',serif;font-size:15.5px;line-height:2.1">天然酵母のパンは、気温・湿度で風味が変わりやすくなります。<br>皆様にできたての風味をお届けするために、<br>ヤマト運輸のクロネコ冷凍クール便にてお送りさせていただきます。</p>
+      </div>
+      <div style="flex:2 1 520px">
+        <dl style="margin:0;display:grid;grid-template-columns:minmax(96px,140px) minmax(0,1fr);border-top:1px solid #2F2A25;font-size:14px;line-height:1.9">
+          <dt style="padding:16px 0;border-bottom:1px solid #BDB99F;color:#4F5038;font-size:13px">お届け</dt>
+          <dd style="margin:0;padding:16px 0;border-bottom:1px solid #BDB99F">早い地域でご注文日から6日以降の発送となります。<br>できるかぎり最短日で予定させていただきます。<br>お届け日のご連絡は、メールにてご対応させていただきます。</dd>
+          <dt style="padding:16px 0;border-bottom:1px solid #BDB99F;color:#4F5038;font-size:13px">日時指定</dt>
+          <dd style="margin:0;padding:16px 0;border-bottom:1px solid #BDB99F">ご希望日時がございましたら、備考欄にてお伝えください。<br>定休日等の関係によりご希望に添えない場合もございますので、くわしくは担当者からのメールをご確認ください。</dd>
+          <dt style="padding:16px 0;border-bottom:1px solid #BDB99F;color:#4F5038;font-size:13px">お支払い</dt>
+          <dd style="margin:0;padding:16px 0;border-bottom:1px solid #BDB99F">代金引換（商品到着時）<br>事前にご連絡する【商品代金+送料+代引手数料】の合計額を宅配ドライバーにお渡しください。<br>代引き手数料：１万円未満…330円(税込)</dd>
+          <dt style="padding:16px 0;border-bottom:1px solid #BDB99F;color:#4F5038;font-size:13px">送料<span style="display:block;font-size:11.5px;color:#4A433C">クール料金込</span></dt>
+          <dd style="margin:0;padding:16px 0;border-bottom:1px solid #BDB99F">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 28px">
+              <span style="display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dotted #BDB99F"><span>四国</span><span style="font-family:'Cormorant Garamond',serif;font-size:17px">1,540円</span></span>
+              <span style="display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dotted #BDB99F"><span>関西</span><span style="font-family:'Cormorant Garamond',serif;font-size:17px">1,540円</span></span>
+              <span style="display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dotted #BDB99F"><span>中国</span><span style="font-family:'Cormorant Garamond',serif;font-size:17px">1,540円</span></span>
+              <span style="display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dotted #BDB99F"><span>九州</span><span style="font-family:'Cormorant Garamond',serif;font-size:17px">1,650円</span></span>
+              <span style="display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dotted #BDB99F"><span>北陸・中部</span><span style="font-family:'Cormorant Garamond',serif;font-size:17px">1,661円</span></span>
+              <span style="display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dotted #BDB99F"><span>関東・信越</span><span style="font-family:'Cormorant Garamond',serif;font-size:17px">1,771円</span></span>
+              <span style="display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dotted #BDB99F"><span>東北</span><span style="font-family:'Cormorant Garamond',serif;font-size:17px">1,936円</span></span>
+              <span style="display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dotted #BDB99F"><span>北海道</span><span style="font-family:'Cormorant Garamond',serif;font-size:17px">3,201円</span></span>
+              <span style="display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dotted #BDB99F"><span>沖縄県</span><span style="font-family:'Cormorant Garamond',serif;font-size:17px">3,751円</span></span>
+            </div>
+            <p style="margin:12px 0 0;font-size:12.5px;color:#3A342E">ご注文量がたくさんになりました場合、標準より大きい段ボール箱を使用させていただき、送料が変動する場合がありますことをご了承願います。注文受領メール内に確定した金額を記載させていただきますので、ご確認をお願いいたします。</p>
+          </dd>
+          <dt style="padding:16px 0;border-bottom:1px solid #BDB99F;color:#4F5038;font-size:13px">返品</dt>
+          <dd style="margin:0;padding:16px 0;border-bottom:1px solid #BDB99F">食品のため返品不可</dd>
+        </dl>
+        <div style="display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:20px;font-size:13px">
+          <a href="https://obashcrust.cart.fc2.com/laws" target="_blank" rel="noopener" style="border-bottom:1px solid #2F2A25">特定商取引法にもとづく表示 ↗</a>
+          <a href="mailto:o_bashcrust@infoseek.jp" style="border-bottom:1px solid #2F2A25">メールで問い合わせる</a>
+          <a href="tel:09082841997" style="border-bottom:1px solid #2F2A25">TEL 090-8284-1997</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer style="background:#2F2A25;color:#E6DFD1">
+  <div style="max-width:1440px;margin:0 auto;padding:clamp(48px,5vw,72px) clamp(16px,4vw,56px) 32px;display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between;align-items:flex-end">
+    <div>
+      <span style="display:block;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:34px;line-height:1;color:#F3EEE3">O-ba'sh</span>
+      <span style="display:block;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:13px;letter-spacing:.12em;margin-top:6px">crust &amp; cafe. — Tokushima</span>
+    </div>
+    <nav aria-label="フッターナビゲーション" style="display:flex;flex-wrap:wrap;gap:10px 24px;font-size:13px">
+      <a href="Top.dc.html" style="color:#E6DFD1">トップ</a><a href="Bakery.dc.html" style="color:#E6DFD1">ベーカリー</a><a href="Access.dc.html" style="color:#E6DFD1">店舗・アクセス</a><a href="https://obashcrust.cart.fc2.com/" target="_blank" rel="noopener" data-track="online_shop_click" style="color:#E6DFD1">オンラインショップ ↗</a><a href="https://www.instagram.com/obashcrust/" target="_blank" rel="noopener" data-track="instagram_click" style="color:#E6DFD1">Instagram ↗</a>
+    </nav>
+    <span style="width:100%;font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:.08em;color:#BDB3A2;border-top:1px solid #4A433C;padding-top:18px">Copyright(c)O-ba'sh crust all rights reserved.</span>
+  </div>
+</footer>
+
+<sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+  <div style="height:72px;background:#2F2A25"></div>
+  <nav aria-label="クイックナビゲーション" style="position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr 1fr;background:#FAF7F0;border-top:1px solid #2F2A25;padding-bottom:env(safe-area-inset-bottom)">
+    <a href="Access.dc.html" data-track="store_info_view" style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:64px;border-right:1px solid #D9D0BE;line-height:1.3"><span style="font-family:'Cormorant Garamond',serif;font-size:11px;letter-spacing:.18em;color:#6A6055">ACCESS</span><span style="font-size:13px;font-weight:500">店舗情報</span></a>
+    <a href="Products.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:64px;border-right:1px solid #D9D0BE;line-height:1.3"><span style="font-family:'Cormorant Garamond',serif;font-size:11px;letter-spacing:.18em;color:#6A6055">MENU</span><span style="font-size:13px;font-weight:500">メニュー</span></a>
+    <a href="https://obashcrust.cart.fc2.com/" target="_blank" rel="noopener" data-track="online_shop_click" style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:64px;background:#5C6236;color:#F6F2E8;line-height:1.3"><span style="font-family:'Cormorant Garamond',serif;font-size:11px;letter-spacing:.18em;color:#E7E4D2">SHOP</span><span style="font-size:13px;font-weight:500">通販</span></a>
+  </nav>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const EC = 'https://obashcrust.cart.fc2.com';
+const IMG = 'https://thumb-cart.fc2img.com/480x480/cart.fc2img/user_img/obashcrust/';
+const BAGELS = [
+  ['チョコくるみベーグル',130,'de514983f2bf328b1f0f31d756b1938a.JPG','432'],
+  ['カフェオレベーグル',122,'58518adb81c6c853aef967a2459b0eb3.JPG','378'],
+  ['ごま小豆ベーグル',87,'bac054a51e609a421f7ae7328c3593de.JPG','378'],
+  ['かぼちゃ小豆ベーグル',86,'ba549a92fa12eabb29172f8e35535c3c.JPG','378'],
+  ['シナモンレーズンベーグル',85,'1299626dfd5186803d1032f17a7d182f.JPG','324'],
+  ['ブルーベリーベーグル',60,'eef889eaa2f55b85ff825250d0c81310.JPG','378'],
+  ['くるみチョコベーグル',59,'1dce4493eda22a2afb5bc0a62daa631e.JPG','432'],
+  ['チーズと黒胡椒ベーグル',58,'9fbd53faa78d9ee12cc1799adab1a117.JPG','378'],
+  ['黒大豆ベーグル',52,'e8ce24ee33eaca84ceb4eac51e18030b.JPG','378'],
+  ['トマト＆オリーブベーグル',57,'245ea841fed8ebf43635c920fffdb292.JPG','378'],
+  ['鳴門金時ベーグル',56,'f8921ec34f9b59442061d5a3b46079fa.JPG','378'],
+  ['ホワイトチョコバナナベーグル',55,'f7dcba2f5da6de0513a06a8339530a28.JPG','378'],
+  ['キャラメルマキアートベーグル',54,'917f85c0a83cf2960ae317306962ee03.JPG','378'],
+  ['ホワイトチョコクランベリーベーグル',53,'bcee44f4a30a6d414e12d2b0c5e865c1.JPG','378'],
+  ['チョコレートベーグル',50,'34cb42902d4b3eb02277fef2045aabbe.JPG','378'],
+  ['かぼちゃベーグル',49,'254514715c22a075a705449ee77617b8.JPG','324'],
+  ['いちじくベーグル',48,'84229cf8a4bb3b73ace1cc352ced3c82.JPG','324'],
+  ['小豆ベーグル',46,'3130d6c4cb69acd270eca58a6f958341.JPG','324'],
+  ['季節のピールベーグル',45,'6588382f7a417192c8ed3b0aa8b666df.JPG','324'],
+  ['くるみベーグル',44,'398a129a36d68f22b8719de7857ca47e.JPG','324'],
+  ['ごまベーグル',43,'e4da0c7d5c1a440b47420879d362e493.JPG','324'],
+  ['クランベリーベーグル',42,'86be62883371db7e3647728b5be48921.JPG','324'],
+  ['全粒粉ベーグル',41,'2495eea890326b05be5f32a0808b0214.JPG','270'],
+].map(([name,id,img,price]) => ({ name, price, img: IMG + img, url: `${EC}/ca6/${id}/p-r6-s/` }));
+const SEASONAL = [
+  ['あずきミルクベーグル',262,'f179055a226112c4a35a04b40fe13a30.JPG','432'],
+  ['11月のクリームパン【あんカスタード】',234,'4908e08e37bc0065cfb18cb530fb1b29.jpg','540'],
+  ['ヘーゼルナッツチョコスティック',230,'ee774f2d023a9446e6835408fa61dce8.jpg','486'],
+  ['今月のパン3点セット',206,'852c9e3c49b8740623e6807d2c88bdaa.JPG','1,458'],
+  ['今月のパン3点入り　パンセット/5000',205,'2ecbd4342d2ad228bbce30c3492d3f92.JPG','5,400'],
+  ['今月のパン3点入り　パンセット/4000',204,'0b0079959a54d0a7eca264a0cb408402.JPG','4,320'],
+  ['今月のパン3点入り　パンセット/3000',203,'e188e6362e5154b0a31af8f51a4f171c.JPG','3,240'],
+].map(([name,id,img,price]) => ({ name, price, img: IMG + img, url: `${EC}/ca23/${id}/p-r-s/`, isNew: true }));
+const CATS = [
+  { label: 'ベーグル', en: 'Bagel', ca: 6, count: 23, items: BAGELS },
+  { label: '限定・季節のおすすめ', en: 'Seasonal', ca: 23, count: 7, items: SEASONAL },
+  { label: 'マフィン', en: 'Muffin', ca: 8, count: 13 },
+  { label: 'ハード', en: 'Hard Bread', ca: 5, count: 30 },
+  { label: 'バケット', en: 'Baguette', ca: 15, count: 3 },
+  { label: '食パン', en: 'Pain de Mie', ca: 3, count: 26 },
+  { label: '鳴門金時のパン', en: 'Naruto Kintoki', ca: 18, count: 6 },
+  { label: 'その他のパン', en: 'Others', ca: 10, count: 6 },
+  { label: 'パンセット', en: 'Bread Set', ca: 1, count: 5 },
+  { label: 'ラスク・焼菓子', en: 'Rusk & Baked', ca: 4, count: 8 },
+  { label: 'バターケーキ', en: 'Butter Cake', ca: 19, count: 3 },
+];
+class Component extends DCLogic {
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1440, cat: 0 };
+  componentDidMount() {
+    this.onR = () => this.setState({ w: window.innerWidth });
+    window.addEventListener('resize', this.onR);
+  }
+  componentWillUnmount() { window.removeEventListener('resize', this.onR); }
+  renderVals() {
+    const isMobile = this.state.w < 820;
+    const c = CATS[this.state.cat];
+    const items = c.items || [];
+    return {
+      isMobile, isDesktop: !isMobile,
+      minCol: isMobile ? '150px' : '220px',
+      cats: CATS.map((k, i) => ({ label: k.label, count: k.count, selected: i === this.state.cat,
+        bg: i === this.state.cat ? '#2F2A25' : 'transparent', fg: i === this.state.cat ? '#FAF7F0' : '#2F2A25',
+        select: () => this.setState({ cat: i }) })),
+      catLabel: c.label, catEn: c.en, catCount: c.count, catUrl: `${EC}/?ca=${c.ca}`,
+      items, hasItems: items.length > 0, noItems: items.length === 0,
+    };
+  }
+}
+</script>
+</body>
+</html>
